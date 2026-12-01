@@ -8,6 +8,7 @@ Un studio 3D pour dessiner sa salle de sport à la maison (garage, sous-sol, cha
 - **La pièce** : dimensions au centimètre, sol posé sur dalle béton ou sur plancher (contrôle du poids au m²).
 - **Les murs** : un revêtement par mur (peinture, enduit, brique, béton banché, béton ciré, lambris, bardage bois clair, OSB, carrelage métro, bac acier, mousse acoustique), sticker ou logo personnalisable.
 - **Les ouvertures** : porte de garage sectionnelle qui s'ouvre vraiment, porte battante, fenêtre.
+- **Strength Shop Riot MRR 75** (configuration Compact, montants 2 100 mm, pieds courts) : 128,5 × 163 × 210 cm.
 - **Le matériel Atletica aux cotes du fabricant** : R8 Drift (à disques ou PRO), R8 Bradley (court, moyen, long), R8 Duality, R7 Cage (204 ou 224 cm), station Harrier (d'angle, avec aimant d'angle), banc Predator + EVO Arm, barre Delta, barre EZ, set bumper 110 kg, haltères L1 Olympia. Options montables (barres à dips, landmine), pièces mobiles animées à la sélection, barre qui se pose seule sur les J-hooks.
 - **Plus de 40 équipements** au total, plus un **équipement personnalisé** (nom, dimensions, prix, lien).
 - **Silhouettes** pour tester les mouvements sous le plafond : debout, développé militaire, traction, soulevé de terre.

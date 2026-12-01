@@ -1073,7 +1073,7 @@ function findCorner(it) {
   findFreeSpot(it);
 }
 function addItem(type, at = null, extra = {}) {
-  const it = mkItem(type, 0, 0, 0, extra);
+  const it = mkItem(type, 0, 0, 0, { ...(CATALOG[type].owned ? { bought: true } : {}), ...extra });
   if (at) { it.x = at.x; it.z = at.z; if (CATALOG[type].wall) snapToWall(it, at.x, at.z); else clampItem(it); }
   else if (CATALOG[type].wall) { snapToWall(it, 0, -doc.room.d / 2); findWallSpot(it); }
   else if (CATALOG[type].corner) findCorner(it);

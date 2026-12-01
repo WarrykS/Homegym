@@ -13,6 +13,7 @@
 //   ex             exercices possibles
 import { buildRack, buildWallRack, buildBench, buildPlatform, buildDumbbells, buildKettlebells, buildPlateTree, buildTreadmill, buildRower, buildBike, buildCable, buildLegpress, buildBag, buildMirror, buildTV, buildFan, buildPlant, buildPlyo, buildTurf, buildMat, buildShelf, buildFridge } from './models/generic.js';
 import { buildR8Drift, buildBradley, buildDuality, EVO_EXT, buildPredator, buildOlyBar, buildEZ, buildBumperSet, buildL1Pair, buildR7Cage, harrierPoly, buildHarrier, r8Hooks, duality, R8_CAGE } from './models/atletica.js';
+import { buildRiot, riotFrame } from './models/riot.js';
 import { buildPerson, POSES, buildCustom, buildOutlet, buildSpot, buildHeater, buildDehum, buildExtractor, buildDecal } from './models/extras.js';
 
 export const CATS = {
@@ -36,6 +37,13 @@ const EX = {
 const rackEx = (it, extra = []) => [...EX.rack, ...extra, ...(it?.opts?.dips ? EX.dips : [])];
 
 export const CATALOG = {
+  riot: {
+    name: 'Strength Shop Riot MRR 75', cat: 'force', w: 1.285, d: 1.63, h: 2.1, price: 1113, kg: 110, owned: true, color: '#1b1c1f',
+    url: 'https://strengthshop.eu/collections/riot-mrr-i-racks/products/3d-rack-builder-riot-mrr-75?bb-config=eyJjXzI3IjpmYWxzZSwiY18yOCI6dHJ1ZSwiY18yOSI6MCwiY18zNiI6MH0',
+    zone: { f: 0.9, b: 0.1, s: 0.5 }, pullup: true,
+    variants: [{ v: '2100', label: 'Standard · 2 100 mm', h: 2.1 }, { v: '1800', label: 'Garage · 1 800 mm', h: 1.8 }, { v: '2300', label: 'Tall · 2 300 mm', h: 2.3 }],
+    hooks: (it) => ({ x: 0, y: 1.465, z: riotFrame(it).zf + 0.085 }), ex: () => EX.rack, build: buildRiot,
+  },
   r8drift: {
     name: 'Atletica R8 Drift', cat: 'force', w: 2.61, d: 1.23, h: 2.26, price: 1679, kg: 236, url: ATL + 'r8-drift-pro-power-rack', color: '#1b1c1f',
     zone: { f: 1.0, b: 0.3, s: 0.3 }, pullup: true, flip: true, loadPad: { s: 0.3 }, options: [DIPS_R8],
