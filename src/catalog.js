@@ -14,6 +14,7 @@
 import { buildRack, buildWallRack, buildBench, buildPlatform, buildDumbbells, buildKettlebells, buildPlateTree, buildTreadmill, buildRower, buildBike, buildCable, buildLegpress, buildBag, buildMirror, buildTV, buildFan, buildPlant, buildPlyo, buildTurf, buildMat, buildShelf, buildFridge } from './models/generic.js';
 import { buildR8Drift, buildBradley, buildDuality, EVO_EXT, buildPredator, buildOlyBar, buildEZ, buildBumperSet, buildL1Pair, buildR7Cage, harrierPoly, buildHarrier, r8Hooks, duality, R8_CAGE } from './models/atletica.js';
 import { buildRiot, riotFrame } from './models/riot.js';
+import { buildUniDumbbells } from './models/unistrength.js';
 import { buildPerson, POSES, buildCustom, buildOutlet, buildSpot, buildHeater, buildDehum, buildExtractor, buildDecal } from './models/extras.js';
 
 export const CATS = {
@@ -87,6 +88,11 @@ export const CATALOG = {
   ezbar: { name: 'Barre EZ', cat: 'libre', w: 1.2, d: 0.08, h: 0.05, price: 89, kg: 9.5, url: 'https://atletica.de/en/products/ez-curl-bar-50mm', color: '#d7dbe0', noCollide: true, lift: true, ex: () => ['Curl barre EZ', 'Barre au front', 'Rowing menton'], build: buildEZ },
   bumpers110: { name: 'Disques bumper noirs 110 kg', cat: 'libre', w: 0.62, d: 0.5, h: 0.47, price: 392, kg: 125, url: 'https://atletica.de/en/products/110-kg-set-price-color-bumper-plates', color: '#1a1b1d', zone: { f: 0.4, b: 0, s: 0.2 }, plates: { 20: 4, 10: 2, 5: 2 }, build: buildBumperSet },
   l1pair: { name: 'Haltères L1 Olympia (2 sets)', cat: 'libre', w: 0.52, d: 0.55, h: 0.23, price: 500, kg: 108, url: 'https://atletica.de/en/products/l1-olympic-dumbbell-with-475-kg-iron-plates-52-cm-long', color: '#2b2d31', noCollide: true, ironPlates: { 5: 16, 2.5: 4, 1.25: 4 }, ex: () => ['Développé haltères', 'Rowing haltère', 'Curl', 'Fentes haltères'], build: buildL1Pair },
+  unidb: {
+    name: 'Haltères réglables Uni Strength 4–36 kg + stand', cat: 'libre', w: 0.56, d: 0.56, h: 0.737, price: 579.99, kg: 99, color: '#1c1d20',
+    url: 'https://unistrength.fr/en/326-hr-36-hr-36-sup.html', zone: { f: 0.8, b: 0.3, s: 0.3 },
+    ex: () => ['Développé haltères', 'Rowing haltère', 'Curl', 'Élévations latérales', 'Fentes haltères', 'Goblet squat'], build: buildUniDumbbells,
+  },
   dumbbells: { name: "Rack d'haltères", cat: 'libre', w: 1.3, d: 0.55, h: 0.82, price: 1450, kg: 300, color: '#1c1d20', zone: { f: 1.0, b: 0, s: 0.2 }, ex: () => ['Développé haltères', 'Curl', 'Élévations latérales'], build: buildDumbbells },
   kettlebells: { name: 'Étagère kettlebells', cat: 'libre', w: 1.0, d: 0.36, h: 0.62, price: 520, kg: 140, color: '#1c1d20', zone: { f: 0.8, b: 0, s: 0.1 }, ex: () => ['Swing', 'Goblet squat', 'Turkish get-up'], build: buildKettlebells },
   platetree: { name: 'Arbre à disques', cat: 'libre', w: 0.6, d: 0.6, h: 1.2, price: 450, kg: 150, color: '#1c1d20', zone: { f: 0.4, b: 0.4, s: 0.3 }, build: buildPlateTree },
