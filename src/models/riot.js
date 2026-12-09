@@ -29,9 +29,9 @@ export function buildRiot(it) {
     for (const s of [-1, 1]) g.add(bx(0.11, 0.012, 0.16, dk, x, 0.006, s * (d / 2 - 0.08)));
     // traverse latérale haute
     g.add(bx(p, p, cageD, fr, x, h - p / 2, 0));
-    // bar holders sur les montants avant
-    g.add(bx(0.06, 0.12, 0.11, fr, x, 1.4, zf + 0.07));
-    g.add(bx(0.05, 0.035, 0.035, M('#c8202a', 0.6), x, 1.37, zf + 0.12));
+    // bar holders sur les montants avant, tournés vers l'intérieur de la cage
+    g.add(bx(0.06, 0.12, 0.11, fr, x, 1.4, zf - 0.07));
+    g.add(bx(0.05, 0.035, 0.035, M('#c8202a', 0.6), x, 1.37, zf - 0.12));
     // box safeties à l'intérieur
     g.add(bx(0.06, 0.08, RIOT.inner + 0.25, fr, x - Math.sign(x) * 0.075, 0.68, 0));
   }
@@ -43,7 +43,7 @@ export function buildRiot(it) {
   g.add(cy(0.016, w - 0.1, ch, 'x', 0, h - 0.14, zb - 0.1, 14));
   for (const k of [0.3, 0.7]) g.add(beam([-w / 2 + w * k, h - 0.14, zb - 0.1], [-w / 2 + w * k + (k < 0.5 ? -0.08 : 0.08), h - 0.26, zb - 0.24], 0.016, ch));
   for (const x of xs) g.add(bx(0.05, 0.05, 0.16, fr, x, h - 0.14, zb - 0.06));
-  // barre posée sur les bar holders
-  const bb = barbell([20, 10]); bb.position.set(0, 1.465, zf + 0.085); g.add(bb);
+  // barre posée sur les bar holders, à l'intérieur de la cage
+  const bb = barbell([20, 10]); bb.position.set(0, 1.465, zf - 0.085); g.add(bb);
   return g;
 }

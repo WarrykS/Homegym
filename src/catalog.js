@@ -43,7 +43,7 @@ export const CATALOG = {
     url: 'https://strengthshop.eu/collections/riot-mrr-i-racks/products/3d-rack-builder-riot-mrr-75?bb-config=eyJjXzI3IjpmYWxzZSwiY18yOCI6dHJ1ZSwiY18yOSI6MCwiY18zNiI6MH0',
     zone: { f: 0.9, b: 0.1, s: 0.5 }, pullup: true,
     variants: [{ v: '2100', label: 'Standard · 2 100 mm', h: 2.1 }, { v: '1800', label: 'Garage · 1 800 mm', h: 1.8 }, { v: '2300', label: 'Tall · 2 300 mm', h: 2.3 }],
-    hooks: (it) => ({ x: 0, y: 1.465, z: riotFrame(it).zf + 0.085 }), ex: () => EX.rack, build: buildRiot,
+    hooks: (it) => ({ x: 0, y: 1.465, z: riotFrame(it).zf - 0.085 }), ex: () => EX.rack, build: buildRiot,
   },
   r8drift: {
     name: 'Atletica R8 Drift', cat: 'force', w: 2.61, d: 1.23, h: 2.26, price: 1679, kg: 236, url: ATL + 'r8-drift-pro-power-rack', color: '#1b1c1f',
