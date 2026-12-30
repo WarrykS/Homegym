@@ -6,7 +6,7 @@
 //   url            fiche produit
 //   zone           espace d'usage devant (f), derrière (b) et sur les côtés (s)
 //   variants       versions du fabricant : [{ v, label, price?, kg?, w?, d?, h? }], la première est celle par défaut
-//   options        accessoires montables : [{ key, label, price, on }] (on : monté par défaut)
+//   options        accessoires montables : [{ key, label, price, on, d? }] (on : monté par défaut ; d : profondeur ajoutée)
 //   hooks(it)      position locale de la barre posée sur les J-hooks
 //   loadPad        place à laisser sur les côtés (s) ou derrière (b) pour charger les disques
 //   power          a besoin d'une prise électrique
@@ -15,6 +15,7 @@ import { buildRack, buildWallRack, buildBench, buildPlatform, buildDumbbells, bu
 import { buildR8Drift, buildBradley, buildDuality, EVO_EXT, buildPredator, buildOlyBar, buildEZ, buildBumperSet, buildL1Pair, buildR7Cage, harrierPoly, buildHarrier, r8Hooks, duality, R8_CAGE } from './models/atletica.js';
 import { buildRiot, riotFrame } from './models/riot.js';
 import { buildUniDumbbells } from './models/unistrength.js';
+import { buildXtria, xtriaPoly } from './models/xtria.js';
 import { buildPerson, POSES, buildCustom, buildOutlet, buildSpot, buildHeater, buildDehum, buildExtractor, buildDecal } from './models/extras.js';
 
 export const CATS = {
@@ -73,6 +74,13 @@ export const CATALOG = {
   harrier: {
     name: 'Atletica Harrier', cat: 'force', w: 1.71, d: 1.005, h: 2.108, price: 1399, kg: 276.5, url: ATL + 'harrier-station-poulie-functional-trainer-poulie', color: '#1b1c1f',
     zone: { f: 1.2, b: 0, s: 0.2 }, poly: harrierPoly, corner: true, ex: () => [...EX.cable, 'Tractions'], build: buildHarrier,
+  },
+  xtria: {
+    name: 'Atletica Xtria', cat: 'force', w: 2.44, d: 2.05, h: 2.26, price: 1999, kg: 335, url: ATL + 'xtria-station-poulie-226cm', color: '#1b1c1f',
+    zone: { f: 1.0, b: 0, s: 0.2 }, poly: xtriaPoly, corner: true, pullup: true,
+    variants: [{ v: '226', label: '226 cm (High)', h: 2.26, kg: 335 }, { v: '206', label: '206 cm (Low)', h: 2.06, kg: 325 }],
+    options: [{ key: 'banc', label: 'Banc de rowing amovible (+81 cm)', price: 0, on: true, d: 0.81 }],
+    ex: (it) => [...EX.cable, 'Tractions', ...(it?.opts?.banc !== false ? ['Rowing assis sur banc', 'Tirage vertical à genoux calés'] : [])], build: buildXtria,
   },
   predator: {
     name: 'Banc Predator', cat: 'force', w: 0.655, d: 1.5, h: 0.46, price: 379, kg: 44.5, url: ATL + 'predator-modular-weight-bench', color: '#1a1b1d',

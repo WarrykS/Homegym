@@ -1033,6 +1033,16 @@ function applyVariant(it, v) {
   if (def.wall) snapToWall(it, it.x, it.z, true); else clampItem(it);
   rebuildItem(it); showSelBox(); updateCotes(); commit(); renderInspector(); renderLists();
 }
+// Active ou retire un accessoire ; s'il ajoute de la profondeur (banc amovible…), le cadre reste en place et l'emprise s'allonge vers l'avant.
+function setOpt(it, key, on) {
+  const o = CATALOG[it.type].options?.find((x) => x.key === key), was = optOn(it, key);
+  it.opts = { ...(it.opts || {}), [key]: on };
+  if (o?.d && was !== on) {
+    const dd = on ? o.d : -o.d, th = -it.rot * DEG;
+    it.d = +clamp(it.d + dd, 0.05, 8).toFixed(3); it.x += (dd / 2) * Math.sin(th); it.z += (dd / 2) * Math.cos(th);
+    clampItem(it);
+  }
+}
 // Une barre lâchée dans un rack se pose sur ses J-hooks ; sortie d'un rack, elle revient au sol.
 function snapToHooks(it) {
   for (const r of doc.items) {
@@ -1777,7 +1787,7 @@ function bindUI() {
   insp.addEventListener('change', (e) => {
     const s = findSel(); if (!s) return;
     const t = e.target;
-    if (t.dataset.opt) { s.opts = { ...(s.opts || {}), [t.dataset.opt]: t.checked }; rebuildItem(s); showSelBox(); commit(); renderInspector(); renderLists(); return; }
+    if (t.dataset.opt) { setOpt(s, t.dataset.opt, t.checked); rebuildItem(s); showSelBox(); commit(); renderInspector(); renderLists(); return; }
     if (t.dataset.act === 'bought') { if (t.checked) s.bought = true; else delete s.bought; commit(); renderShop(); return; }
     if (t.dataset.c) {
       const c = t.dataset.c;
@@ -2151,7 +2161,7 @@ async function start() {
   makeThumbs();
   // Accès réservé aux tests automatiques (tests/smoke.mjs), seulement avec ?test dans l'adresse.
   if (new URLSearchParams(location.search).has('test')) {
-    window.__homegymTest = { doc: () => doc, analysis: () => analysis, addItem, select, setView, snapToHooks, placeItemObj, refreshAnalysis, footprint, nameOf, priceOf, CATALOG, loadDoc, PRESETS, normalizeDoc, packPlan, unpackPlan };
+    window.__homegymTest = { doc: () => doc, analysis: () => analysis, addItem, select, setView, snapToHooks, placeItemObj, refreshAnalysis, footprint, nameOf, priceOf, CATALOG, loadDoc, PRESETS, normalizeDoc, packPlan, unpackPlan, cam: () => ({ persp, ctlP }) };
   }
   $('#loading').hidden = true;
 }
